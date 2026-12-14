@@ -1,0 +1,3 @@
+tic,kind,label,t_pred,pred_err_min,box_h,coverage,edge_d,status
+275647095,transit,E121,4380.25875,6.24389,8.39316,0.00000,2.56695,not covered
+275647095,dip,E120+0.8719,4378.07302,120.00000,5.90000,0.00000,0.38122,not covered
