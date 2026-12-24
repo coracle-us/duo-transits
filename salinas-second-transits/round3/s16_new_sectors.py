@@ -99,7 +99,16 @@ def box_depth(t, f, tc, box_d, mask_centres=(), mask_d=0.0):
     return float(depth), float(sig / np.sqrt(max(frac[0], 1e-3)))
 
 
+def retire_cached_cutouts():
+    """A public sector can still be growing, and tesscut_phot.cutout reuses any cached file. Rename the
+    cached cutouts of the new sectors (suffix .old, one generation kept) so each run downloads afresh."""
+    for p in (WORK / "tesscut").glob("**/tess-s*_astrocut.fits"):
+        if int(re.search(r"tess-s(\d{4})-", p.name).group(1)) >= FIRST_SECTOR:
+            p.replace(p.with_name(p.name + ".old"))
+
+
 def main():
+    retire_cached_cutouts()
     eph = pd.read_csv(OUT / "oddeven_summary.csv").set_index("tic")
     cov = pd.read_csv(WORK / "coverage.csv").set_index("tic")
     sec_rows, ev_rows = [], []
