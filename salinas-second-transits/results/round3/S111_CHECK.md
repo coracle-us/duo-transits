@@ -3,6 +3,43 @@
 Script: `round3/s16_new_sectors.py`. Outputs: `s16_sectors.csv`, `s16_events.csv`. Predictions:
 `predictions_2026-11-22.csv`; ephemerides: `oddeven_summary.csv`. Times are BTJD.
 
+## Run of 2026-12-28
+
+**No new score.** Sector 111 has grown by 6.6 d for TIC 275647095, but no predicted event falls in
+the new stretch. Nothing new for the other three stars.
+
+### Sectors found (MAST, sector ≥ 111)
+
+| TIC | TESScut | SPOC / TESS-SPOC / QLP | Change since 2026-12-24 |
+|---|---|---|---|
+| 275647095 | **S111, partial: 4370.887–4390.344** | none | 6.6 d more (was to 4383.748) |
+| 241550976 | none | none | none |
+| 107113048 | none | none | none |
+| 230133616 | none | none | none |
+
+- The cutout now holds 19.5 d (2,285 points after 10-min binning), with two 5.4 h gaps:
+  4377.692–4377.915 and 4383.748–4383.971.
+- The new stretch (766 points) stays within −0.6% and +0.9% of the median: no transit-like event,
+  and none was predicted there.
+- The data end 4.8 d before the next dip (4395.14) and 7.0 d before E122 (4397.32).
+
+### Scores (unchanged from 2026-12-24)
+
+| TIC | Event | Result |
+|---|---|---|
+| 275647095 | transit E121, 4380.2587 | O − C = +9.2 min (+0.93σ); TESScut depth 8591 ± 531 ppm |
+| 275647095 | dip, E120 + 0.8719, 4378.073 | 627 ± 411 ppm (1.5σ), inconclusive |
+
+- The dip error moved from 422 to 411 ppm because the sector noise is now measured over 19.5 d
+  (396 ppm per 5.9 h box, down from 455 ppm). The depth and the verdict are the same: **neither
+  confirmed nor ruled out**, with the post-gap caveats of the 2026-12-24 run.
+- The 107113048 alias tests (4450.11, 4460.05, 4474.96) are still not covered.
+- 241550976 (S112 expected) and 230133616 (S117+ expected): still no data.
+
+### Changes needed in the drafts
+
+None beyond those listed on 2026-12-24.
+
 ## Run of 2026-12-24
 
 **First scores.** Sector 111 orbit 1 is now public for TIC 275647095 on TESScut. One transit landed
